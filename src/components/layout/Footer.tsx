@@ -12,6 +12,51 @@ const Footer = () => {
 
   return (
     <footer className="relative gradient-navy text-white overflow-hidden">
+      {/* Radiant gold & glowing badge styles as seen on kaeyaskee.com */}
+      <style>{`
+        @keyframes radiantGoldShimmer {
+          0% {
+            background-position: -200% center;
+          }
+          100% {
+            background-position: 200% center;
+          }
+        }
+        .vibrant-shiny-gold {
+          background: linear-gradient(
+            110deg,
+            #FFD700 0%,
+            #FFC107 20%,
+            #FFFFFF 45%,
+            #FFF59D 55%,
+            #FFD700 75%,
+            #FFA000 100%
+          );
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: radiantGoldShimmer 3s linear infinite;
+          filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.4));
+        }
+        .vibrant-shiny-gold:hover {
+          animation-duration: 1.5s;
+          filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.85)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+        }
+        @keyframes pulseEnquireGlow {
+          0%, 100% {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+            border-color: rgba(255, 215, 0, 0.6);
+          }
+          50% {
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+            border-color: rgba(255, 255, 255, 0.9);
+          }
+        }
+        .vibrant-enquire-badge {
+          animation: pulseEnquireGlow 2.5s ease-in-out infinite;
+        }
+      `}</style>
+
       <div className="absolute inset-0 grid-bg opacity-60" aria-hidden="true" />
       <div className="absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
 
@@ -106,9 +151,34 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        {/* Bottom Credits with Kaeyaskee-style Foundif Innovations Branding */}
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <p>© {year} {brand.legal}. All rights reserved.</p>
-          <p>Designed by <span className="font-semibold text-[#E3B341]">Foundif Innovations</span></p>
+
+          <div className="flex items-center justify-center gap-2 flex-wrap max-w-full">
+            <span className="text-white/70">Designed &amp; Powered by</span>
+            <a
+              className="group inline-flex items-center transition-transform hover:scale-105 active:scale-95"
+              href="https://foundif.com"
+              rel="noopener noreferrer"
+              target="_blank"
+              title="Visit Foundif Innovations (foundif.com)"
+            >
+              <span className="vibrant-shiny-gold font-extrabold tracking-wider text-[13px]">
+                Foundif Innovations
+              </span>
+            </a>
+            <a
+              className="vibrant-enquire-badge rounded-full border border-yellow-400 bg-yellow-400/20 px-2.5 py-0.5 text-[11px] font-bold text-yellow-300 transition-all hover:scale-110 hover:bg-yellow-400/30 hover:text-yellow-100"
+              href="https://wa.me/919363200237?text=Hi%20Foundif%20Innovations%2C%20I%20saw%20Chakra%20Fiber%20website%20and%20want%20to%20enquire%20about%20website%20development."
+              rel="noopener noreferrer"
+              target="_blank"
+              title="Chat with Foundif Innovations on WhatsApp (9363200237)"
+            >
+              Enquire ↗
+            </a>
+          </div>
+
           <p className="md:pr-40">{brand.tagline} · Aruppukottai, Tamil Nadu</p>
         </div>
       </div>
