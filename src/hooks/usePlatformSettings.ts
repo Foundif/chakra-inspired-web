@@ -24,19 +24,31 @@ export const usePlatformSettings = () => {
   useEffect(() => {
     let mounted = true;
     const load = async () => {
-      const { data } = await (supabase as any)
-        .from("platform_settings")
-        .select("id, maintenance_enabled, launch_at, maintenance_title, maintenance_message, updated_at")
-        .eq("id", 1)
-        .maybeSingle();
-      if (mounted) { setData(data as any); setLoading(false); }
+      try {
+        const { data } = await (supabase as any)
+          .from("platform_settings")
+          .select("id, maintenance_enabled, launch_at, maintenance_title, maintenance_message, updated_at")
+          .eq("id", 1)
+          .maybeSingle();
+        if (mounted) setData(data as any);
+      } catch (err) {
+        console.error("Failed to load platform settings:", err);
+      } finally {
+        if (mounted) setLoading(false);
+      }
     };
+
     load();
+
     const ch = supabase
       .channel(`platform_settings_rt_${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "platform_settings" }, () => load())
       .subscribe();
-    return () => { mounted = false; supabase.removeChannel(ch); };
+
+    return () => {
+      mounted = false;
+      supabase.removeChannel(ch);
+    };
   }, []);
 
   return { data, loading };
@@ -50,19 +62,29 @@ export const useAdminRenewalInfo = () => {
   useEffect(() => {
     let mounted = true;
     const load = async () => {
-      const { data } = await supabase
-        .from("platform_settings")
-        .select("renewal_hosting_due, renewal_amc_due, renewal_message, renewal_dismissed_at")
-        .eq("id", 1)
-        .maybeSingle();
-      if (mounted) setData(data as any);
+      try {
+        const { data } = await supabase
+          .from("platform_settings")
+          .select("renewal_hosting_due, renewal_amc_due, renewal_message, renewal_dismissed_at")
+          .eq("id", 1)
+          .maybeSingle();
+        if (mounted) setData(data as any);
+      } catch (err) {
+        console.error("Failed to load renewal info:", err);
+      }
     };
+
     load();
+
     const ch = supabase
       .channel(`platform_settings_admin_rt_${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "platform_settings" }, () => load())
       .subscribe();
-    return () => { mounted = false; supabase.removeChannel(ch); };
+
+    return () => {
+      mounted = false;
+      supabase.removeChannel(ch);
+    };
   }, []);
 
   return data;
